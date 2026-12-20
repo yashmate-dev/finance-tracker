@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
+import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './AuthContext';
 import AuthPage from './AuthPage';
 import Dashboard from './Dashboard';
@@ -14,6 +15,7 @@ function Protected({ children }) {
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <AuthProvider>
+      <Toaster position="top-center" />
       <Routes>
         <Route path="/login" element={<AuthPage />} />
         <Route path="*" element={<Protected><Dashboard /></Protected>} />
